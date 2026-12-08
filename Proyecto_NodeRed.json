@@ -1,0 +1,967 @@
+[
+    {
+        "id": "tab_segmentos_i40",
+        "type": "tab",
+        "label": "Bandas I4.0 - Por Segmentos",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "in_marcha",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "MarcaEncendido",
+        "diff": true,
+        "name": "1. MarcaEncendido (M0.0)",
+        "x": 180,
+        "y": 60,
+        "wires": [
+            [
+                "dbg_marcha"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_marcha",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Estado Marcha",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 480,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "in_vel_pct",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "EscaladoVelocidadB1",
+        "diff": true,
+        "name": "2. EscaladoVelocidadB1 (MR50)",
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "fn_vel_pct"
+            ]
+        ]
+    },
+    {
+        "id": "fn_vel_pct",
+        "type": "function",
+        "z": "tab_segmentos_i40",
+        "name": "Convertir a %",
+        "func": "msg.payload = Number((Number(msg.payload || 0) * 100).toFixed(2));\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "dbg_vel_pct"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_vel_pct",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Velocidad (%)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 670,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "in_vel_rpm",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "VelocidadBanda1",
+        "diff": true,
+        "name": "3. VelocidadBanda1 (QW36)",
+        "x": 180,
+        "y": 180,
+        "wires": [
+            [
+                "dbg_vel_rpm"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_vel_rpm",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Velocidad (RPM)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 480,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "in_cs",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "CounterS",
+        "diff": true,
+        "name": "4. CounterS (QW30)",
+        "x": 160,
+        "y": 240,
+        "wires": [
+            [
+                "dbg_cs"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_cs",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Cajas Pequeñas (S)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 490,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "in_cm",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "CounterM",
+        "diff": true,
+        "name": "5. CounterM (QW32)",
+        "x": 160,
+        "y": 300,
+        "wires": [
+            [
+                "dbg_cm"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_cm",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Cajas Medianas (M)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 490,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "in_cl",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "CounterL",
+        "diff": true,
+        "name": "6. CounterL (QW34)",
+        "x": 160,
+        "y": 360,
+        "wires": [
+            [
+                "dbg_cl"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_cl",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Cajas Grandes (L)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 490,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "in_emerg",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "LuzEmergencia",
+        "diff": true,
+        "name": "7. LuzEmergencia (Q11.3)",
+        "x": 180,
+        "y": 420,
+        "wires": [
+            [
+                "dbg_emerg"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_emerg",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Paro Emergencia",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 480,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "in_bloq",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "single",
+        "variable": "Bloqueo",
+        "diff": true,
+        "name": "8. Bloqueo (M1.2)",
+        "x": 150,
+        "y": 480,
+        "wires": [
+            [
+                "dbg_bloq"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_bloq",
+        "type": "debug",
+        "z": "tab_segmentos_i40",
+        "name": "Bloqueo Sistema",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 480,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "in_all_cloud",
+        "type": "s7 in",
+        "z": "tab_segmentos_i40",
+        "endpoint": "s7_plc_endpoint_seg",
+        "mode": "all",
+        "variable": "",
+        "diff": false,
+        "name": "9. Todas las variables (Nube)",
+        "x": 190,
+        "y": 560,
+        "wires": [
+            [
+                "fn_logica_nube"
+            ]
+        ]
+    },
+    {
+        "id": "fn_logica_nube",
+        "type": "function",
+        "z": "tab_segmentos_i40",
+        "name": "Lógica Inteligente (Alarmas + KPI)",
+        "func": "const d = msg.payload;\n\n// 1. Conversión estricta a tipos numéricos para compatibilidad con Grafana\nconst marchaBool = Boolean(d.MarcaEncendido);\nconst marchaNum = marchaBool ? 1 : 0; // 1 = MARCHA, 0 = PARO\n\nconst velNorm = Number(d.EscaladoVelocidadB1 || 0); // Rango 0.0 - 1.0 (MR50)\nconst velPct = Number((velNorm * 100).toFixed(2));   // Rango 0.00 - 100.00 %\nconst velRpm = Number(d.VelocidadBanda1 || 0);       // Rango 0 - 1730 RPM (QI36)\n\nconst cS = Number(d.CounterS || 0);\nconst cM = Number(d.CounterM || 0);\nconst cL = Number(d.CounterL || 0);\nconst totalCajas = cS + cM + cL;\n\nconst paroEmerg = Boolean(d.LuzEmergencia);\nconst bloqueo = Boolean(d.Bloqueo);\n\n// 2. Reglas automáticas de diagnóstico y alarmas (jerarquía por criticidad)\nlet estado = \"REPOSO\";\nlet alarma = \"SIN_ALARMA\";\n\nif (paroEmerg) {\n    estado = \"EMERGENCIA\";\n    alarma = \"PARO_EMERGENCIA_ACTIVO\";\n} else if (bloqueo) {\n    estado = \"BLOQUEADO\";\n    alarma = \"BLOQUEO_SISTEMA\";\n} else if (marchaBool) {\n    if (velPct === 0) {\n        estado = \"FALLO\";\n        alarma = \"MARCHA_SIN_VELOCIDAD\";\n    } else if (velPct > 85.0) {\n        estado = \"MARCHA_ALTA\";\n        alarma = \"VELOCIDAD_FUERA_DE_BANDA_ALTA\";\n    } else if (velPct < 20.0) {\n        estado = \"MARCHA_BAJA\";\n        alarma = \"VELOCIDAD_FUERA_DE_BANDA_BAJA\";\n    } else if (velPct >= 65.0) {\n        estado = \"MARCHA_ALTA\";\n    } else {\n        estado = \"MARCHA_MEDIA\";\n    }\n}\n\n// 3. KPIs de distribución de producción (%)\nconst pctS = totalCajas > 0 ? Number(((cS / totalCajas) * 100).toFixed(1)) : 0;\nconst pctM = totalCajas > 0 ? Number(((cM / totalCajas) * 100).toFixed(1)) : 0;\nconst pctL = totalCajas > 0 ? Number(((cL / totalCajas) * 100).toFixed(1)) : 0;\n\n// 4. Cabecera HTTP y paquete JSON final\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    timestamp_iso8601: new Date().toISOString(),\n    escenario_repeticion: flow.get(\"escenario_actual\") || \"E1/01\",\n    marcha: marchaNum,\n    velocidad_pct: velPct,\n    velocidad_rpm: velRpm,\n    counter_s: cS,\n    counter_m: cM,\n    counter_l: cL,\n    total_cajas: totalCajas,\n    pct_s: pctS,\n    pct_m: pctM,\n    pct_l: pctL,\n    estado_sistema: estado,\n    alarma: alarma\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 560,
+        "wires": [
+            [
+                "delay_nube"
+            ]
+        ]
+    },
+    {
+        "id": "delay_nube",
+        "type": "delay",
+        "z": "tab_segmentos_i40",
+        "name": "1 dato cada 3s",
+        "pauseType": "rate",
+        "timeout": "",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "3",
+        "rateUnits": "second",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 760,
+        "y": 560,
+        "wires": [
+            [
+                "http_nube"
+            ]
+        ]
+    },
+    {
+        "id": "http_nube",
+        "type": "http request",
+        "z": "tab_segmentos_i40",
+        "name": "Enviar a Google Sheets",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://script.google.com/macros/s/AKfycbzJXdaKE_7mpbfFMtCHEk46An95nRrVONEQwY8SjWsFwfAIHfSpZKEQlz3c0jCNG-M/exec",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 990,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "271f3f498a029435",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E1/01",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E1/01",
+        "payloadType": "str",
+        "x": 110,
+        "y": 640,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "1af23a68a0abe42e",
+        "type": "change",
+        "z": "tab_segmentos_i40",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "escenario_actual",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 590,
+        "y": 1060,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "807ff1081b7775a5",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E1/02",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E1/02",
+        "payloadType": "str",
+        "x": 110,
+        "y": 680,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "2ac288367df90514",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E1/03",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E1/03",
+        "payloadType": "str",
+        "x": 110,
+        "y": 720,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "c6b7876c998147f2",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E1/04",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E1/04",
+        "payloadType": "str",
+        "x": 110,
+        "y": 760,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "b06d49374788d607",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E1/05",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E1/05",
+        "payloadType": "str",
+        "x": 110,
+        "y": 800,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "c014ef963e7ef9b2",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E2/01",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E2/01",
+        "payloadType": "str",
+        "x": 110,
+        "y": 860,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "84ebe084263ab2c3",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E2/02",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E2/02",
+        "payloadType": "str",
+        "x": 110,
+        "y": 900,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "ded21edc97916184",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E2/03",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E2/03",
+        "payloadType": "str",
+        "x": 110,
+        "y": 940,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "f85225e39169c074",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E2/04",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E2/04",
+        "payloadType": "str",
+        "x": 110,
+        "y": 980,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "097af9fbd030bb98",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E2/05",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E2/05",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1020,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "ed6e3fdbd82a4eaa",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E3/01",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E3/01",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1080,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "528dffe3adef413b",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E3/02",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E3/02",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1120,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "3c15c1fec8764e6a",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E3/03",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E3/03",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1160,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "84c6b0c5b4a9ffff",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E3/04",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E3/04",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1200,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "fe9334204027d6c5",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E3/05",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E3/05",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1240,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "f49a85f73d02cdc3",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E4/01",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E4/01",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1300,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "3197167f9a552acc",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E4/02",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E4/02",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1340,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "5d1097161337a157",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E4/03",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E4/03",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1380,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "b1c4f0f0a888cba5",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E4/04",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E4/04",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1420,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "fe8a1f2a1c2a5399",
+        "type": "inject",
+        "z": "tab_segmentos_i40",
+        "name": "E4/05",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "E4/05",
+        "payloadType": "str",
+        "x": 110,
+        "y": 1460,
+        "wires": [
+            [
+                "1af23a68a0abe42e"
+            ]
+        ]
+    },
+    {
+        "id": "s7_plc_endpoint_seg",
+        "type": "s7 endpoint",
+        "transport": "iso-on-tcp",
+        "address": "127.0.0.1",
+        "port": "102",
+        "rack": "0",
+        "slot": "1",
+        "localtsaphi": "01",
+        "localtsaplo": "00",
+        "remotetsaphi": "01",
+        "remotetsaplo": "00",
+        "connmode": "rack-slot",
+        "adapter": "",
+        "busaddr": 2,
+        "cycletime": "1000",
+        "timeout": "2000",
+        "name": "PLC_Bandas_S7",
+        "vartable": [
+            {
+                "addr": "M0.0",
+                "name": "MarcaEncendido"
+            },
+            {
+                "addr": "MR50",
+                "name": "EscaladoVelocidadB1"
+            },
+            {
+                "addr": "QI36",
+                "name": "VelocidadBanda1"
+            },
+            {
+                "addr": "QI30",
+                "name": "CounterS"
+            },
+            {
+                "addr": "QI32",
+                "name": "CounterM"
+            },
+            {
+                "addr": "QI34",
+                "name": "CounterL"
+            },
+            {
+                "addr": "Q11.3",
+                "name": "LuzEmergencia"
+            },
+            {
+                "addr": "M1.2",
+                "name": "Bloqueo"
+            }
+        ]
+    },
+    {
+        "id": "fa708e368e337087",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-s7": "3.1.3"
+        }
+    }
+]
